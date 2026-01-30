@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Monitor kursów — Strona główna</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container py-4">
+    <header class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="mb-0">Monitor kursów walut (Realtime)</h1>
+        <small class="text-muted">Porównanie kursów między dwoma źródłami w czasie rzeczywistym</small>
+      </div>
+      <nav>
+        <a class="nav-link link-gold" href="usd.html">USD → PLN</a>
+        <a class="nav-link link-gold" href="eur.html">EUR → PLN</a>
+        <a class="nav-link link-gold" href="gbp.html">GBP → PLN</a>
+        <a class="nav-link link-gold" href="calc.html">Kalkulator zysków</a>
+      </nav>
+    </header>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>O stronie</h5>
+        <p class="small text-muted">
+          Ten serwis monitoruje na żywo (periodyczne odpytywanie) kursy walut z dwóch darmowych źródeł: exchangerate.host oraz frankfurter.app.
+          Na stronach USD/EUR/GBP znajdziesz wykresy historyczne, różnice kursów pomiędzy serwisami, prostą rekomendację (KUP / CZEKAJ)
+          oraz możliwość ustawienia zakresu dat. Na stronie Kalkulator możesz obliczyć potencjalny zysk, biorąc pod uwagę procentową różnicę kursów i włożony kapitał.
+        </p>
+        <ul>
+          <li>Automatyczna aktualizacja (Realtime) — domyślnie co 15 s; możesz zmienić.</li>
+          <li>Powiadomienia przeglądarkowe przy istotnych różnicach lub rekomendacjach.</li>
+          <li>Statyczny hosting (GitHub Pages) — działa przez HTTPS.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Instrukcja szybkiego uruchomienia</h5>
+        <ol class="small text-muted">
+          <li>Umieść pliki w repozytorium GitHub (root).</li>
+          <li>Włącz GitHub Pages: Branch = main, Folder = / (root).</li>
+          <li>Poczekaj kilka minut i otwórz stronę.</li>
+        </ol>
+      </div>
+    </div>
+
+    <footer class="mt-4 text-muted">
+      Źródła danych: <a href="https://exchangerate.host" target="_blank">exchangerate.host</a>, <a href="https://www.frankfurter.app" target="_blank">frankfurter.app</a>.
+      Uwaga: darmowe API mają limity i różnice w czasie aktualizacji.
+    </footer>
+  </div>
+</body>
+</html>

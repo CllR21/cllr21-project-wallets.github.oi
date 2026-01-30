@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kalkulator zysków — Monitor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container py-4">
+    <header class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="mb-0">Kalkulator zysków</h1>
+        <small class="text-muted">Oblicz możliwy zysk na podstawie procentowej różnicy kursów</small>
+      </div>
+      <nav>
+        <a class="nav-link link-gold" href="index.html">Strona główna</a>
+        <a class="nav-link link-gold" href="usd.html">USD → PLN</a>
+        <a class="nav-link link-gold" href="eur.html">EUR → PLN</a>
+        <a class="nav-link link-gold" href="gbp.html">GBP → PLN</a>
+      </nav>
+    </header>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Wejście</h5>
+        <div class="row g-2 align-items-end">
+          <div class="col-sm-3">
+            <label class="form-label">Kwota zainwestowana (PLN)</label>
+            <input id="investAmount" type="number" class="form-control" value="1000" />
+          </div>
+          <div class="col-sm-3">
+            <label class="form-label">Procent różnicy kursu (%)</label>
+            <input id="diffPercent" type="number" class="form-control" value="1.0" step="0.01" />
+          </div>
+          <div class="col-sm-2">
+            <label class="form-label">Opłata transakcyjna (%)</label>
+            <input id="feePercent" type="number" class="form-control" value="0.5" step="0.01" />
+          </div>
+          <div class="col-sm-2">
+            <button id="calcRun" class="btn btn-gold w-100">Oblicz</button>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <div id="calcResult" class="fs-5 text-muted">—</div>
+          <div class="small text-muted mt-1">Wzór: zysk ≈ kwota × (diff% / 100) − opłaty.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Uwaga</h5>
+        <p class="small text-muted">Możesz też pobrać aktualną różnicę między źródłami na stronie wybranej waluty i wprowadzić ją w pole Procent różnicy.</p>
+      </div>
+    </div>
+
+    <footer class="mt-4 text-muted">
+      Kalkulator daje przybliżenie. Nie uwzględnia slippage, spreadu giełdowego ani podatków.
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const invest = id => document.getElementById(id);
+      const run = invest('calcRun');
+      const result = invest('calcResult');
+      run.addEventListener('click', () => {
+        const amount = parseFloat(invest('investAmount').value) || 0;
+        const diffPct = parseFloat(invest('diffPercent').value) || 0;
+        const feePct = parseFloat(invest('feePercent').value) || 0;
+        // zysk brutto
+        const grossProfit = amount * (diffPct / 100);
+        // opłata (przy kupnie + przy sprzedaży) — zakładamy podwójną opłatę
+        const feeTotal = amount * (feePct / 100) + (amount + grossProfit) * (feePct / 100);
+        const netProfit = grossProfit - feeTotal;
+        result.textContent = `Szacowany zysk brutto: ${grossProfit.toFixed(2)} PLN; Opłaty: ${feeTotal.toFixed(2)} PLN; Zysk netto: ${netProfit.toFixed(2)} PLN.`;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+:root{
+  --bg: #070706;
+  --card: #0f0f10;
+  --muted: #bfb6a8;
+  --gold: #c9a84d;
+  --gold-weak: #e6d9a9;
+  --accent: #8b6f2f;
+  --green: #8fd19e;
+  --red: #f08b8b;
+}
+*{box-sizing:border-box}
+body{
+  background: linear-gradient(180deg,var(--bg), #020202 200%);
+  color: var(--gold-weak);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-bottom: 40px;
+}
+a{ color: var(--gold-weak); text-decoration: none; margin-left: 0.6rem; }
+h1{ color: var(--gold); font-weight:700; }
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));
+  border: 1px solid rgba(201,168,77,0.08);
+  color: var(--gold-weak);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.65);
+  margin-bottom: 16px;
+}
+.controls-card { border-left: 4px solid var(--gold); }
+.btn-gold{
+  background: linear-gradient(90deg,var(--gold), #e3cf7c);
+  color: #080808;
+  border: none;
+}
+.btn-outline-gold{
+  color: var(--gold);
+  border: 1px solid rgba(201,168,77,0.18);
+  background: transparent;
+}
+.link-gold{ color: var(--gold); font-weight:600; margin-left: 14px; }
+.table thead th{ color: var(--gold); border-bottom:1px solid rgba(255,255,255,0.03); }
+small.text-muted{ color: var(--muted); }
+.fs-4{ color: var(--gold-weak); font-weight:700; }
+#diff { font-weight:700; }
+@media (max-width: 768px){
+  .controls-card .form-label{ font-size: 0.85rem; }
+}

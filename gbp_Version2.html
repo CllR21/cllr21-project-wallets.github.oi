@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GBP → PLN — Monitor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body data-currency="GBP">
+  <!-- layout analogiczny do pozostałych stron walutowych -->
+  <div class="container py-4">
+    <header class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h1 class="mb-0">GBP → PLN</h1>
+        <small class="text-muted">Realtime: exchangerate.host vs frankfurter.app</small>
+      </div>
+      <nav>
+        <a class="nav-link link-gold" href="index.html">Strona główna</a>
+        <a class="nav-link link-gold" href="usd.html">USD → PLN</a>
+        <a class="nav-link link-gold" href="eur.html">EUR → PLN</a>
+        <a class="nav-link link-gold" href="calc.html">Kalkulator</a>
+      </nav>
+    </header>
+
+    <div class="card mb-3 controls-card">
+      <div class="card-body">
+        <div class="row g-2 align-items-end">
+          <div class="col-sm-2">
+            <label class="form-label">Waluta bazowa</label>
+            <input id="base" class="form-control" value="GBP" />
+          </div>
+          <div class="col-sm-2">
+            <label class="form-label">Waluta docelowa</label>
+            <input id="target" class="form-control" value="PLN" />
+          </div>
+          <div class="col-sm-2">
+            <label class="form-label">Data początkowa</label>
+            <input id="start" type="date" class="form-control" />
+          </div>
+          <div class="col-sm-2">
+            <label class="form-label">Data końcowa</label>
+            <input id="end" type="date" class="form-control" />
+          </div>
+          <div class="col-sm-1">
+            <label class="form-label">SMA dni</label>
+            <input id="smaPeriod" type="number" class="form-control" min="1" value="7" />
+          </div>
+          <div class="col-sm-1">
+            <label class="form-label">&nbsp;</label>
+            <button id="fetchBtn" class="btn btn-gold w-100">Pobierz</button>
+          </div>
+          <div class="col-sm-1">
+            <label class="form-label">Interwał (s)</label>
+            <input id="pollInterval" type="number" class="form-control" min="5" value="15" />
+          </div>
+          <div class="col-sm-1">
+            <label class="form-label">&nbsp;</label>
+            <button id="togglePoll" class="btn btn-outline-gold w-100">Start</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+      <div class="col-md-4">
+        <div class="card p-2">
+          <div class="card-body">
+            <h6>Aktualny kurs</h6>
+            <div id="currentRate" class="fs-4">—</div>
+            <small id="rateDate" class="text-muted"></small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-2">
+          <div class="card-body">
+            <h6>Rekomendacja</h6>
+            <div id="recommendation" class="fs-4">—</div>
+            <small id="recExplain" class="text-muted"></small>
+            <div class="mt-2 small text-muted">Algorytm: jeśli dziś &lt; wczoraj → CZEKAJ; jeśli dziś &gt; wczoraj → KUP.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-2">
+          <div class="card-body">
+            <h6>Różnica między źródłami</h6>
+            <div id="exchangeA" class="small">A: —</div>
+            <div id="exchangeB" class="small">B: —</div>
+            <div id="diff" class="fs-6 mt-1">—</div>
+            <small id="diffTime" class="text-muted"></small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <canvas id="ratesChart" height="120"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Tabela (ostatnie dni)</h5>
+        <div id="tableWrap" class="table-responsive">
+          <table id="ratesTable" class="table table-sm table-striped">
+            <thead><tr><th>Data</th><th>Kurs</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-4 text-muted">
+      Dane pochodzą z exchangerate.host i frankfurter.app.
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
